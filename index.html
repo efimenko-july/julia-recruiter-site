@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julia — Recruitment & AI Automation Consultant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0a0a0f;
+      --bg2:         #0f0f1a;
+      --bg3:         #13131f;
+      --accent:      #7c3aed;
+      --accent-light:#a855f7;
+      --accent-glow: rgba(124,58,237,0.35);
+      --accent-dim:  rgba(124,58,237,0.12);
+      --text:        #f1f0f5;
+      --text-muted:  #8b8a9b;
+      --text-dim:    #5a5870;
+      --border:      rgba(124,58,237,0.18);
+      --radius:      14px;
+      --radius-lg:   22px;
+      --transition:  0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ─── SELECTION ────────────────────────────────────────────────── */
+    ::selection { background: var(--accent); color: #fff; }
+
+    /* ─── UTILITY ──────────────────────────────────────────────────── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 100px 0; }
+    .section-sm { padding: 64px 0; }
+
+    h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.2; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      border: 1px solid var(--border);
+      background: var(--accent-dim);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+    }
+
+    .section-header { margin-bottom: 56px; }
+
+    /* ─── BUTTONS ──────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 28px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background: var(--accent-light);
+      box-shadow: 0 0 42px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    /* ─── NAVBAR ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,10,15,.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(124,58,237,.1);
+      transition: var(--transition);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -.02em;
+    }
+    .nav-logo span { color: var(--accent-light); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta { margin-left: 8px; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px 24px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 12px 0;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--text); }
+    .mobile-menu .btn { margin-top: 16px; justify-content: center; }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ─── GEOMETRIC DECORATIONS ────────────────────────────────────── */
+    .geo {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 68px;
+      overflow: hidden;
+    }
+
+    .hero-glow-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,58,237,.28) 0%, transparent 70%);
+      top: -100px; right: -150px;
+    }
+    .hero-glow-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(168,85,247,.18) 0%, transparent 70%);
+      bottom: 0; left: -100px;
+    }
+
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(124,58,237,.15);
+      pointer-events: none;
+    }
+    .hero-ring-1 { width: 480px; height: 480px; top: 10%; right: 5%; animation: ring-pulse 8s ease-in-out infinite; }
+    .hero-ring-2 { width: 320px; height: 320px; top: 18%; right: 13%; animation: ring-pulse 8s ease-in-out infinite .5s; }
+    .hero-ring-3 { width: 160px; height: 160px; top: 28%; right: 23%; animation: ring-pulse 8s ease-in-out infinite 1s; }
+
+    @keyframes ring-pulse {
+      0%,100% { opacity: .5; transform: scale(1); }
+      50%      { opacity: 1; transform: scale(1.04); }
+    }
+
+    .hero-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent-light);
+      box-shadow: 0 0 20px var(--accent-light);
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-dot-1 { width: 8px; height: 8px; top: 28%; right: 23%; }
+    .hero-dot-2 { width: 5px; height: 5px; top: 55%; right: 8%; animation-delay: 2s; }
+    .hero-dot-3 { width: 6px; height: 6px; top: 15%; left: 40%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-light);
+      animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero-title .accent { color: var(--accent-light); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-item { }
+    .hero-stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat-number span { color: var(--accent-light); }
+    .hero-stat-label {
+      font-size: .82rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────────────────────── */
+    #about { background: var(--bg2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 380px;
+    }
+
+    .about-shape-outer {
+      width: 280px; height: 280px;
+      border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: morph 12s ease-in-out infinite;
+      position: relative;
+    }
+    .about-shape-inner {
+      width: 200px; height: 200px;
+      border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%;
+      background: var(--accent-dim);
+      border: 1.5px solid rgba(124,58,237,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: morph 12s ease-in-out infinite reverse;
+    }
+    .about-initials {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--accent-light);
+      letter-spacing: -.04em;
+    }
+
+    @keyframes morph {
+      0%,100% { border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%; }
+      33%      { border-radius: 45% 55% 65% 35% / 60% 40% 55% 45%; }
+      66%      { border-radius: 35% 65% 40% 60% / 50% 50% 45% 55%; }
+    }
+
+    .about-orbit {
+      position: absolute;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      border: 1px dashed rgba(124,58,237,.2);
+      animation: spin 20s linear infinite;
+    }
+    .about-orbit-dot {
+      position: absolute;
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      top: -5px; left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .about-pills {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .about-pills.left  { left: -20px; }
+    .about-pills.right { right: -20px; }
+
+    .about-pill {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: .78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text-muted);
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+    .about-content p strong { color: var(--text); font-weight: 600; }
+
+    .about-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .skill-tag {
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--accent-light);
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { min-height: 280px; }
+    }
+
+    /* ─── SERVICES ──────────────────────────────────────────────────── */
+    #services { background: var(--bg); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .service-card:hover {
+      border-color: rgba(124,58,237,.4);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(124,58,237,.15);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: .9rem;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .service-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+    .tool-badge {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: .73rem;
+      color: var(--text-dim);
+    }
+
+    .service-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-light);
+    }
+
+    /* ─── RESULTS / CASES ──────────────────────────────────────────── */
+    #results { background: var(--bg2); }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .result-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .result-card:hover {
+      border-color: rgba(124,58,237,.4);
+      box-shadow: 0 16px 48px rgba(124,58,237,.12);
+    }
+
+    .result-metric {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .result-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .result-card p {
+      color: var(--text-muted);
+      font-size: .9rem;
+      line-height: 1.65;
+    }
+
+    .result-tag {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: .73rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* ─── CONTACT ───────────────────────────────────────────────────── */
+    #contact { background: var(--bg); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: .95rem;
+      transition: color var(--transition);
+    }
+    .contact-link-item:hover { color: var(--accent-light); }
+    .contact-link-icon {
+      width: 42px; height: 42px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .contact-link-item:hover .contact-link-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .calendly-placeholder {
+      background: var(--accent-dim);
+      border: 2px dashed rgba(124,58,237,.4);
+      border-radius: var(--radius-lg);
+      padding: 48px 32px;
+      text-align: center;
+      margin-top: 36px;
+    }
+    .calendly-placeholder p {
+      color: var(--text-muted);
+      font-size: .9rem;
+      margin-bottom: 16px;
+    }
+    .calendly-placeholder code {
+      display: block;
+      background: rgba(0,0,0,.3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: .78rem;
+      color: var(--accent-light);
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    /* ─── CONTACT FORM ──────────────────────────────────────────────── */
+    .contact-form {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+    }
+    .contact-form h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-dim); }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-group select option { background: var(--bg2); color: var(--text); }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--accent-light); }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: .87rem;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--accent-light); }
+
+    .footer-copy {
+      color: var(--text-dim);
+      font-size: .82rem;
+    }
+
+    /* ─── SCROLL ANIMATIONS ─────────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up-delay-1 { transition-delay: .1s; }
+    .fade-up-delay-2 { transition-delay: .2s; }
+    .fade-up-delay-3 { transition-delay: .3s; }
+    .fade-up-delay-4 { transition-delay: .4s; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 600px) {
+      .section { padding: 72px 0; }
+      .hero-stats { gap: 24px; }
+      .hero-ring-1, .hero-ring-2, .hero-ring-3 { display: none; }
+      .about-pills { display: none; }
+      .contact-form { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─────────────────────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">Julia<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary nav-cta">Book a call</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about"    onclick="closeMobile()">About</a>
+      <a href="#services" onclick="closeMobile()">Services</a>
+      <a href="#results"  onclick="closeMobile()">Results</a>
+      <a href="#contact"  onclick="closeMobile()">Contact</a>
+      <a href="#contact"  onclick="closeMobile()" class="btn btn-primary">Book a call</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ───────────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="geo hero-glow-1"></div>
+    <div class="geo hero-glow-2"></div>
+    <div class="hero-ring hero-ring-1"><span></span></div>
+    <div class="hero-ring hero-ring-2"><span></span></div>
+    <div class="hero-ring hero-ring-3"><span></span></div>
+    <div class="hero-dot hero-dot-1"></div>
+    <div class="hero-dot hero-dot-2"></div>
+    <div class="hero-dot hero-dot-3"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">Available for new projects</div>
+        <h1 class="hero-title">
+          Recruitment that<br/>
+          runs on <span class="accent">intelligence.</span>
+        </h1>
+        <p class="hero-sub">
+          I help companies hire exceptional talent — faster, smarter, and at scale.
+          8+ years in tech &amp; executive recruitment. AI automation built in from day one.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book a discovery call
+          </a>
+          <a href="#services" class="btn btn-outline">View services</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-number">8<span>+</span></div>
+            <div class="hero-stat-label">Years in recruitment</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-number">200<span>+</span></div>
+            <div class="hero-stat-label">Roles filled</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-number">40<span>%</span></div>
+            <div class="hero-stat-label">Avg. time-to-hire reduction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ──────────────────────────────────────────────────────── -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-visual">
+          <div class="about-orbit">
+            <div class="about-orbit-dot"></div>
+          </div>
+          <div class="about-pills left">
+            <div class="about-pill">Make.com</div>
+            <div class="about-pill">n8n</div>
+            <div class="about-pill">Airtable</div>
+          </div>
+          <div class="about-shape-outer">
+            <div class="about-shape-inner">
+              <span class="about-initials">JK</span>
+            </div>
+          </div>
+          <div class="about-pills right">
+            <div class="about-pill">Claude AI</div>
+            <div class="about-pill">Zapier</div>
+            <div class="about-pill">LinkedIn</div>
+          </div>
+        </div>
+
+        <div class="about-content fade-up">
+          <div class="tag">About me</div>
+          <h2 class="section-title">I bridge people &amp; technology.</h2>
+          <p>
+            Hi, I'm Julia — a senior recruiter turned AI automation consultant based in the UK.
+            I spent <strong>8+ years</strong> placing talent in tech, sales, and C-suite roles
+            across the UK and Eastern Europe, and somewhere along the way I got completely obsessed
+            with making the whole process smarter.
+          </p>
+          <p>
+            I started building AI-powered recruiting workflows because the tools that existed
+            weren't fast enough, smart enough, or human enough. Today I combine deep recruitment
+            expertise with hands-on automation — <strong>Make.com, n8n, Airtable, Claude,
+            Zapier</strong> — to help teams hire better and consultants earn more by doing less
+            of the grunt work.
+          </p>
+          <p>
+            I don't do corporate fluff. I give you honest advice, real systems, and results you
+            can actually measure. Whether you need to fill a critical role or overhaul your
+            recruitment ops — that's where I come in.
+          </p>
+          <div class="about-skills">
+            <span class="skill-tag">Tech Recruitment</span>
+            <span class="skill-tag">Executive Search</span>
+            <span class="skill-tag">AI Automation</span>
+            <span class="skill-tag">Sales / BDR Hiring</span>
+            <span class="skill-tag">UK &amp; EU Markets</span>
+            <span class="skill-tag">HR Process Design</span>
+            <span class="skill-tag">Recruiter Mentorship</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ───────────────────────────────────────────────────── -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="tag">What I do</div>
+        <h2 class="section-title">Services built for results.</h2>
+        <p class="section-sub">
+          Four ways I can help you — from finding exceptional talent to building
+          the systems that make your recruiting team 10× more effective.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card fade-up fade-up-delay-1">
+          <div class="service-icon">🎯</div>
+          <h3>Recruitment &amp; Talent Search</h3>
+          <p>
+            End-to-end search for tech, sales/BDR, and executive roles in UK and
+            European markets. I source, qualify, and deliver hire-ready candidates —
+            not just CVs.
+          </p>
+          <div class="service-tools">
+            <span class="tool-badge">LinkedIn Recruiter</span>
+            <span class="tool-badge">Boolean Search</span>
+            <span class="tool-badge">AI Sourcing</span>
+          </div>
+          <div class="service-price">From £2,500 / role</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card fade-up fade-up-delay-2">
+          <div class="service-icon">⚡</div>
+          <h3>AI &amp; Automation Consulting</h3>
+          <p>
+            I audit your recruitment workflow and build custom automations —
+            candidate screening bots, outreach sequences, ATS integrations,
+            and data pipelines that save 10+ hours per week.
+          </p>
+          <div class="service-tools">
+            <span class="tool-badge">Make.com</span>
+            <span class="tool-badge">n8n</span>
+            <span class="tool-badge">Airtable</span>
+            <span class="tool-badge">Claude</span>
+            <span class="tool-badge">Zapier</span>
+          </div>
+          <div class="service-price">From £1,800 / project</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card fade-up fade-up-delay-3">
+          <div class="service-icon">🔧</div>
+          <h3>HR Process Automation</h3>
+          <p>
+            For in-house HR teams ready to modernise. I map your current processes,
+            identify automation opportunities, and implement the infrastructure —
+            from onboarding flows to reporting dashboards.
+          </p>
+          <div class="service-tools">
+            <span class="tool-badge">Airtable</span>
+            <span class="tool-badge">Make.com</span>
+            <span class="tool-badge">Slack Bots</span>
+          </div>
+          <div class="service-price">Let's talk</div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card fade-up fade-up-delay-4">
+          <div class="service-icon">🚀</div>
+          <h3>Training &amp; Mentorship</h3>
+          <p>
+            1:1 mentorship or group training for recruiters who want to add AI tools
+            to their practice, increase their placement rate, and charge premium rates.
+            Taught 50+ recruiters to date.
+          </p>
+          <div class="service-tools">
+            <span class="tool-badge">1:1 Coaching</span>
+            <span class="tool-badge">Group Cohorts</span>
+            <span class="tool-badge">Self-paced Course</span>
+          </div>
+          <div class="service-price">From £350 / session</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RESULTS ────────────────────────────────────────────────────── -->
+  <section id="results" class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="tag">Case studies</div>
+        <h2 class="section-title">Proof, not promises.</h2>
+        <p class="section-sub">
+          Real outcomes from real clients. Numbers don't lie.
+        </p>
+      </div>
+
+      <div class="results-grid">
+        <!-- Case 1 -->
+        <div class="result-card fade-up fade-up-delay-1">
+          <span class="result-tag">Executive Search</span>
+          <div class="result-metric">6 wks</div>
+          <h3>3 C-Level Roles Closed in Six Weeks</h3>
+          <p>
+            A Series B SaaS startup needed a CTO, VP Sales, and Head of Product
+            simultaneously. Using AI-driven sourcing and structured interview pipelines,
+            I delivered three hire-ready shortlists in under two weeks — all three
+            roles accepted within six weeks.
+          </p>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="result-card fade-up fade-up-delay-2">
+          <span class="result-tag">Automation</span>
+          <div class="result-metric">−40%</div>
+          <h3>Time-to-Hire Slashed by 40%</h3>
+          <p>
+            A fast-growing fintech team was drowning in manual screening.
+            I built an automated intake pipeline in Make.com + Airtable that
+            filtered, scored, and scheduled candidates — reducing average
+            time-to-hire from 28 days to 17 days without adding headcount.
+          </p>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="result-card fade-up fade-up-delay-3">
+          <span class="result-tag">Mentorship</span>
+          <div class="result-metric">3×</div>
+          <h3>Recruiter Tripled Revenue in 90 Days</h3>
+          <p>
+            After joining my mentorship programme, an independent recruiter rebuilt
+            their sourcing, outreach, and follow-up workflows using AI. They went
+            from 1 placement per month to 3, tripling their monthly revenue
+            — without working longer hours.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ────────────────────────────────────────────────────── -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="tag">Get in touch</div>
+        <h2 class="section-title">Let's make something happen.</h2>
+        <p class="section-sub">
+          A 30-minute discovery call is free. No sales pitch — just an honest
+          conversation about whether and how I can help.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Left: Calendly + links -->
+        <div class="fade-up">
+          <div class="contact-links">
+            <!-- Replace with your LinkedIn URL -->
+            <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener" class="contact-link-item">
+              <span class="contact-link-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </span>
+              <!-- Replace with your LinkedIn URL -->
+              linkedin.com/in/julia-k
+            </a>
+
+            <a href="mailto:julia@example.com" class="contact-link-item">
+              <span class="contact-link-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              </span>
+              julia@example.com
+            </a>
+
+            <a href="#contact" class="contact-link-item">
+              <span class="contact-link-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              London, United Kingdom
+            </a>
+          </div>
+
+          <!-- Calendly embed placeholder -->
+          <div class="calendly-placeholder">
+            <p style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text);margin-bottom:10px;">
+              📅 Book a free 30-min discovery call
+            </p>
+            <p>Replace the URL below with your Calendly link to enable live booking.</p>
+            <!-- Replace YOUR_CALENDLY_URL with your actual link -->
+            <code>&lt;!-- Replace YOUR_CALENDLY_URL --&gt;<br/>
+https://calendly.com/YOUR_CALENDLY_URL</code>
+            <a href="https://calendly.com/YOUR_CALENDLY_URL" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Book a free call
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Contact form -->
+        <!-- Replace YOUR_FORMSPREE_ID below with your actual Formspree endpoint -->
+        <form class="contact-form fade-up fade-up-delay-2" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" id="contactForm">
+          <h3>Send me a message</h3>
+
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="jane@company.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="service">I'm interested in</label>
+            <select id="service" name="service">
+              <option value="">Select a service...</option>
+              <option value="recruitment">Recruitment / Talent Search</option>
+              <option value="automation">AI & Automation Consulting</option>
+              <option value="hr-automation">HR Process Automation</option>
+              <option value="mentorship">Training & Mentorship</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me a bit about your situation and what you're looking for..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit">
+            Send message
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+
+          <div id="formSuccess" style="display:none;margin-top:16px;padding:14px 18px;background:rgba(124,58,237,.15);border:1px solid var(--border);border-radius:10px;color:var(--accent-light);font-size:.9rem;text-align:center;">
+            ✓ Message sent! I'll get back to you within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="container footer-inner">
+      <a href="#hero" class="footer-logo">Julia<span>.</span></a>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+        <!-- Replace with your LinkedIn URL -->
+        <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="footer-copy">© 2026 Julia K. — Recruitment &amp; AI Automation · London, UK</p>
+    </div>
+  </footer>
+
+  <!-- ─── JS ─────────────────────────────────────────────────────────── -->
+  <script>
+    // ── Mobile menu ──────────────────────────────────────────────────
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // ── Scroll animations ────────────────────────────────────────────
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── Navbar scroll style ──────────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.style.boxShadow = '0 8px 40px rgba(0,0,0,.5)';
+      } else {
+        navbar.style.boxShadow = 'none';
+      }
+    });
+
+    // ── Contact form (Formspree AJAX) ────────────────────────────────
+    const form = document.getElementById('contactForm');
+    const successMsg = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const action = form.getAttribute('action');
+
+      // If using default placeholder, just show success locally
+      if (action.includes('YOUR_FORMSPREE_ID')) {
+        successMsg.style.display = 'block';
+        form.reset();
+        return;
+      }
+
+      try {
+        const res = await fetch(action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' }
+        });
+        if (res.ok) {
+          successMsg.style.display = 'block';
+          form.reset();
+        }
+      } catch {
+        // Fallback to mailto
+        const name    = data.get('name')    || '';
+        const email   = data.get('email')   || '';
+        const service = data.get('service') || '';
+        const message = data.get('message') || '';
+        window.location.href =
+          `mailto:julia@example.com?subject=Enquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${message}`)}`;
+      }
+    });
+
+    // ── Active nav link highlight ────────────────────────────────────
+    const sections  = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a => {
+            a.style.color = '';
+            if (a.getAttribute('href') === '#' + entry.target.id) {
+              a.style.color = 'var(--text)';
+            }
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+</body>
+</html>
